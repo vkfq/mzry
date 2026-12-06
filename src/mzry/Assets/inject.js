@@ -55,4 +55,45 @@
   };
   window.addEventListener('mousedown', nav, true);
   window.addEventListener('mouseup', nav, true);
+
+  // Page scrollbar: hide the native one and float a thin translucent thumb over the content (no track).
+  if (window.top === window) {
+    const st = document.createElement('style');
+    st.textContent = 'html{scrollbar-width:none!important}html::-webkit-scrollbar{display:none!important}';
+    const bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;top:0;right:2px;width:4px;border-radius:4px;background:rgba(128,128,128,.45);' +
+      'z-index:2147483647;opacity:0;transition:opacity .25s,width .12s;pointer-events:auto;cursor:default;will-change:transform;';
+    let hide = 0, drag = null;
+    const se = () => document.scrollingElement || document.documentElement;
+    const update = () => {
+      const s = se(), vh = window.innerHeight, sh = s.scrollHeight;
+      if (sh <= vh + 1) { bar.style.display = 'none'; return; }
+      bar.style.display = '';
+      const h = Math.max(24, vh * vh / sh), y = (vh - h) * (s.scrollTop / (sh - vh));
+      bar.style.height = h + 'px'; bar.style.transform = 'translateY(' + y + 'px)';
+    };
+    const show = () => {
+      update(); bar.style.opacity = '1'; clearTimeout(hide);
+      hide = setTimeout(() => { if (!drag) bar.style.opacity = '0'; }, 900);
+    };
+    bar.addEventListener('mouseenter', () => { bar.style.width = '6px'; show(); });
+    bar.addEventListener('mouseleave', () => { bar.style.width = '4px'; show(); });
+    bar.addEventListener('mousedown', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      drag = { y: e.clientY, top: se().scrollTop };
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!drag) return;
+      const s = se(), vh = window.innerHeight, h = parseFloat(bar.style.height) || 24;
+      s.scrollTop = drag.top + (e.clientY - drag.y) * (s.scrollHeight - vh) / Math.max(1, vh - h);
+    }, true);
+    window.addEventListener('mouseup', () => { if (drag) { drag = null; show(); } }, true);
+    window.addEventListener('scroll', show, { passive: true });
+    window.addEventListener('resize', update);
+    const mount = () => {
+      (document.head || document.documentElement).appendChild(st);
+      document.documentElement.appendChild(bar); update();
+    };
+    if (document.documentElement) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  }
 })();

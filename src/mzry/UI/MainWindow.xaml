@@ -13,7 +13,7 @@
         <WindowChrome CaptionHeight="78" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Border x:Name="Frame" BorderThickness="1" BorderBrush="{StaticResource B.Hairline}" CornerRadius="10" Background="{StaticResource B.Canvas}">
+    <Border x:Name="Frame" BorderThickness="1" BorderBrush="{StaticResource B.Hairline}" CornerRadius="0" Background="{StaticResource B.Canvas}">
         <Grid x:Name="RootGrid">
             <Grid.RowDefinitions>
                 <RowDefinition Height="40" />
@@ -129,7 +129,7 @@
             </Grid>
 
             <!-- ===== Row 2: page content ===== -->
-            <Border x:Name="ContentFrame" Grid.Row="2" Margin="6,0,6,6" CornerRadius="13" Background="{StaticResource B.Base}"
+            <Border x:Name="ContentFrame" Grid.Row="2" Margin="6,0,6,6" CornerRadius="0" Background="{StaticResource B.Base}"
                     BorderBrush="{StaticResource B.Hairline}" BorderThickness="1" ClipToBounds="True">
                 <Grid x:Name="ContentHost">
                     <!-- Start page (no tabs): live clock on glass + search box -->

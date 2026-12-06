@@ -710,7 +710,7 @@ public partial class MainWindow : Window, IBrowserHost, IBackdropSource
         foreach (UIElement c in RootGrid.Children)
             if (System.Windows.Controls.Grid.GetRow(c) < 2) c.Visibility = _fullScreen ? Visibility.Collapsed : Visibility.Visible;
         ContentFrame.Margin = _fullScreen ? new Thickness(0) : new Thickness(6, 0, 6, 6);
-        ContentFrame.CornerRadius = new CornerRadius(_fullScreen ? 0 : 13);
+        ContentFrame.CornerRadius = new CornerRadius(0);
         var chrome = WindowChrome.GetWindowChrome(this);
         if (chrome != null)
         {
@@ -727,7 +727,7 @@ public partial class MainWindow : Window, IBrowserHost, IBackdropSource
     /// iOS-style rounded page corners. The page is a native child window (WPF can't clip it), so the host HWND gets a
     /// rounded window region that follows its size; Chromium's own windows are children of it and inherit the clip.
     /// </summary>
-    private const double PageRadius = 12;
+    private const double PageRadius = 0; // square corners (rounded regions alias on Win10)
     private void ApplyPageCorners(Microsoft.Web.WebView2.Wpf.WebView2 view)
     {
         if (view.Handle == IntPtr.Zero || view.ActualWidth < 1) return;
@@ -749,11 +749,11 @@ public partial class MainWindow : Window, IBrowserHost, IBackdropSource
     {
         bool max = WindowState == WindowState.Maximized || _fullScreen; // square, borderless edges
         MaxIcon.Data = Geometry.Parse(max ? Icons.Restore : Icons.Maximize);
-        Frame.CornerRadius = new CornerRadius(max ? 0 : 10);
+        Frame.CornerRadius = new CornerRadius(0);
         Frame.BorderThickness = new Thickness(max ? 0 : 1);
         FitMaximized();
         var chrome = WindowChrome.GetWindowChrome(this);
-        if (chrome != null) chrome.CornerRadius = new CornerRadius(max ? 0 : 10);
+        if (chrome != null) chrome.CornerRadius = new CornerRadius(0);
         if (WindowState == WindowState.Minimized) { HidePanels(); _search?.HideNow(); }
     }
 

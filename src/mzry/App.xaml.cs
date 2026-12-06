@@ -65,6 +65,8 @@ public partial class App : Application
         {
             Language = Loc.I.Language,
             AreBrowserExtensionsEnabled = false,
+            // Inner scrollers get overlay scrollbars too (the page itself uses inject.js's floating thumb).
+            AdditionalBrowserArguments = "--enable-features=OverlayScrollbar --disable-features=msOverlayScrollbarWinStyle,FluentOverlayScrollbar,FluentScrollbar",
         });
         FilterListService.StartAtLaunch();
         StartPipeServer();

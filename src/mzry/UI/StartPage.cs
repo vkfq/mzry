@@ -56,7 +56,7 @@ public sealed class StartPage : Grid
     {
         ClipToBounds = true;
         // Follow the page frame's rounded corners (a wallpaper would otherwise poke out square).
-        SizeChanged += (_, _) => { var g = new RectangleGeometry(new Rect(RenderSize), 12, 12); g.Freeze(); Clip = g; };
+        SizeChanged += (_, _) => { var g = new RectangleGeometry(new Rect(RenderSize)); g.Freeze(); Clip = g; };
         BuildAurora();
         RenderOptions.SetBitmapScalingMode(_wall, BitmapScalingMode.HighQuality);
         _backdrop.Background = Kit.B("B.Base");

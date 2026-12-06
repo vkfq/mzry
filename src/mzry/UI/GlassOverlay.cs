@@ -368,9 +368,15 @@ public class GlassOverlay : Window
         _watch?.Dispose(); _watch = null;
     }
 
+    private long _hiddenAt;
+    /// <summary>True right after the panel closed; a click on its own toolbar button first deactivates the panel
+    /// (closing it), and that same click must not open it again.</summary>
+    public bool JustClosed => System.Environment.TickCount64 - _hiddenAt < 350;
+
     public void HideAnimated(Action? after = null)
     {
         if (!IsOpen) { after?.Invoke(); return; }
+        _hiddenAt = System.Environment.TickCount64;
         IsOpen = false;
         _closing = true;
         _afterHide = after;

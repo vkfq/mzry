@@ -646,7 +646,11 @@ public partial class MainWindow : Window, IBrowserHost, IBackdropSource
     // ================================================================= chrome buttons & window state
 
     private void NewTab_Click(object sender, RoutedEventArgs e) => ShowSearch();
-    private void Downloads_Click(object sender, RoutedEventArgs e) => ToggleDownloads();
+    private void Downloads_Click(object sender, RoutedEventArgs e)
+    {
+        if (_downloads is { IsOpen: false, JustClosed: true }) return; // this click already closed it
+        ToggleDownloads();
+    }
     private void Min_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void Max_Click(object sender, RoutedEventArgs e)
     {

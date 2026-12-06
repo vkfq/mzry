@@ -36,6 +36,8 @@ public sealed class Loc : INotifyPropertyChanged
         ["dl.show"] = ("Mostrar no Explorer", "Show in Explorer"),
         ["dl.delete"] = ("Excluir arquivo", "Delete file"),
         ["dl.done"] = ("Concluído", "Completed"),
+        ["dl.open"] = ("clique para abrir", "click to open"),
+        ["dl.review"] = ("Retido pela verificação de segurança", "Held by a security check"),
         ["dl.cancelled"] = ("Cancelado", "Cancelled"),
         ["dl.failed"] = ("Falhou", "Failed"),
         ["dl.deleted"] = ("Arquivo excluído", "File deleted"),

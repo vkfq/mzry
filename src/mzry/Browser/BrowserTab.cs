@@ -118,6 +118,10 @@ public sealed class BrowserTab : INotifyPropertyChanged
         s.IsPasswordAutosaveEnabled = false;      // no password manager
         s.IsGeneralAutofillEnabled = false;
         s.IsStatusBarEnabled = false; // no hover-URL bubble in the corner
+        // User's choice: no download-time SmartScreen hold. With mzry's own download panel, Chromium kept unsigned
+        // files (any new installer) at 100% forever, waiting for a "Keep" button only Edge's UI has. Downloaded files
+        // still carry the Mark of the Web, so Windows SmartScreen checks them when opened, and Defender scans them.
+        s.IsReputationCheckingRequired = false;
         // WebView2's user agent ends in "Edg/<version>", so sites (WhatsApp Web's "linked devices", for example) call
         // mzry "Microsoft Edge". Dropping that token leaves the plain Chromium UA, so sites see Chrome, which is what
         // mzry's engine actually is. (Sites only know a fixed list of browser names, so "mzry" itself can't appear.)

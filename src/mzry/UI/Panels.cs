@@ -93,7 +93,17 @@ public sealed class DownloadsPanel : GlassOverlay
 
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         var name = Kit.Text(item.FileName, 13);
-        info.Children.Add(name);
+        // Finished: a small accent check before the name.
+        var check = new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse("M2,7.5 L5.5,11 L12,3.5"), Stroke = Kit.B("B.Accent"), StrokeThickness = 1.8,
+            StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round,
+            Width = 14, Height = 14, Margin = new Thickness(0, 1, 7, 0), VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed,
+        };
+        var title = new StackPanel { Orientation = Orientation.Horizontal };
+        title.Children.Add(check);
+        title.Children.Add(name);
+        info.Children.Add(title);
 
         var track = new Border { Height = 3, CornerRadius = new CornerRadius(2), Background = Kit.B("B.Hairline"), Margin = new Thickness(0, 7, 0, 5) };
         var bar = new Border { Height = 3, CornerRadius = new CornerRadius(2), Background = Kit.B("B.Accent"), HorizontalAlignment = HorizontalAlignment.Left, Width = 0 };
@@ -110,12 +120,15 @@ public sealed class DownloadsPanel : GlassOverlay
 
         void Refresh()
         {
-            detail.Text = item.State switch
-            {
-                DlState.Completed => $"{Loc.T("dl.done")} · {item.Detail}",
-                _ => item.Detail,
-            };
-            track.Visibility = item.IsActive ? Visibility.Visible : Visibility.Collapsed;
+            detail.Text = item.NeedsReview && item.IsActive ? Loc.T("dl.review")
+                : item.State switch
+                {
+                    DlState.Completed => $"{Loc.T("dl.done")} · {item.Detail} · {Loc.T("dl.open")}",
+                    _ => item.Detail,
+                };
+            detail.Foreground = Kit.B(item.IsCompleted ? "B.Text2" : item.NeedsReview ? "B.Accent" : "B.Text3");
+            check.Visibility = item.IsCompleted ? Visibility.Visible : Visibility.Collapsed;
+            track.Visibility = item.IsActive && !item.NeedsReview ? Visibility.Visible : Visibility.Collapsed;
             var w = Math.Max(0, (track.ActualWidth > 0 ? track.ActualWidth : 230) * item.Progress);
             Motion.To(bar, WidthProperty, w, 260, Motion.Out);
             actions.Children.Clear();
@@ -135,7 +148,15 @@ public sealed class DownloadsPanel : GlassOverlay
         track.SizeChanged += (_, _) => Refresh();
         Refresh();
 
-        var row = Kit.Row(g, null, new Thickness(10, 9, 8, 9));
+        // Click: a finished file opens; a held one opens the engine's dialog to keep it.
+        var row = Kit.Row(g, () =>
+        {
+            if (item.IsCompleted) { DownloadManager.Open(item); HideAnimated(); }
+            else if (item.NeedsReview) item.Review?.Invoke();
+        }, new Thickness(10, 9, 8, 9));
+        void SyncCursor() => row.Cursor = item.IsCompleted || item.NeedsReview ? Cursors.Hand : Cursors.Arrow;
+        item.PropertyChanged += (_, _) => Dispatcher.BeginInvoke(SyncCursor);
+        SyncCursor();
         row.MouseEnter += (_, _) => Motion.To(actions, OpacityProperty, 1, 140);
         row.MouseLeave += (_, _) => Motion.To(actions, OpacityProperty, 0, 200);
         row.Unloaded += (_, _) => item.PropertyChanged -= h;

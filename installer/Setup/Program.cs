@@ -113,7 +113,7 @@ public static class Installer
         using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\mzry"))
         {
             k.SetValue("DisplayName", "mzry");
-            k.SetValue("DisplayVersion", "1.0.1");
+            k.SetValue("DisplayVersion", "1.0.2");
             k.SetValue("Publisher", "mzry");
             k.SetValue("DisplayIcon", exe + ",0");
             k.SetValue("InstallLocation", dir);
@@ -326,7 +326,7 @@ public sealed class SetupWindow : Window
         head.Children.Add(new Image { Source = new BitmapImage(new Uri("pack://application:,,,/mzry-256.png")), Width = 44, Height = 44 });
         var titles = new StackPanel { Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
         titles.Children.Add(new TextBlock { Text = "mzry", FontSize = 22, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White });
-        titles.Children.Add(new TextBlock { Text = T("Navegador minimalista · 1.0.1", "Minimalist browser · 1.0.1"), FontSize = 12, Foreground = C(0xFF, 0x9A, 0x9C, 0xA3) });
+        titles.Children.Add(new TextBlock { Text = T("Navegador minimalista · 1.0.2", "Minimalist browser · 1.0.2"), FontSize = 12, Foreground = C(0xFF, 0x9A, 0x9C, 0xA3) });
         head.Children.Add(titles);
         root.Children.Add(head);
 

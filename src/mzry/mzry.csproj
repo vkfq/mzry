@@ -11,7 +11,7 @@
     <ApplicationIcon>Assets\mzry.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>mzry</Product>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Copyright>mzry</Copyright>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SatelliteResourceLanguages>en;pt-BR</SatelliteResourceLanguages>

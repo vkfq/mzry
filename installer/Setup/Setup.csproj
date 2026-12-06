@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Framework 4.8 is part of Windows 10, so mzry-setup.exe runs anywhere without extra runtimes. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>mzry-setup</AssemblyName>
+    <RootNamespace>MzrySetup</RootNamespace>
+    <ApplicationIcon>..\..\src\mzry\Assets\mzry.ico</ApplicationIcon>
+    <ApplicationManifest>setup.manifest</ApplicationManifest>
+    <UseWPF>true</UseWPF>
+    <Version>1.0.0</Version>
+    <Product>mzry</Product>
+    <Description>mzry installer</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Microsoft.CSharp" />
+    <EmbeddedResource Include="payload.zip" LogicalName="payload.zip" />
+    <EmbeddedResource Include="manifest.txt" LogicalName="manifest.txt" />
+    <Resource Include="..\..\src\mzry\Assets\mzry-256.png" Link="mzry-256.png" />
+  </ItemGroup>
+</Project>

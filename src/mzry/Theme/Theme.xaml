@@ -1,0 +1,182 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== mzry design tokens: dark obsidian base, stepped charcoal glass, hairlines, one accent ===== -->
+    <Color x:Key="C.Canvas">#FF07080B</Color>
+    <Color x:Key="C.Base">#FF0B0C0F</Color>
+    <Color x:Key="C.Surface1">#FF0F1011</Color>
+    <Color x:Key="C.Surface2">#FF141518</Color>
+    <Color x:Key="C.Surface3">#FF191A1B</Color>
+    <Color x:Key="C.Glass">#D9121316</Color>
+    <Color x:Key="C.GlassStrong">#EB0F1012</Color>
+    <Color x:Key="C.Accent">#FF5E6AD2</Color>
+    <Color x:Key="C.Text">#FFEDEEF0</Color>
+    <Color x:Key="C.Text2">#A3FFFFFF</Color>
+    <Color x:Key="C.Text3">#6BFFFFFF</Color>
+
+    <SolidColorBrush x:Key="B.Canvas" Color="{StaticResource C.Canvas}" />
+    <SolidColorBrush x:Key="B.Base" Color="{StaticResource C.Base}" />
+    <SolidColorBrush x:Key="B.Surface1" Color="{StaticResource C.Surface1}" />
+    <SolidColorBrush x:Key="B.Surface2" Color="{StaticResource C.Surface2}" />
+    <SolidColorBrush x:Key="B.Surface3" Color="{StaticResource C.Surface3}" />
+    <SolidColorBrush x:Key="B.Glass" Color="{StaticResource C.Glass}" />
+    <SolidColorBrush x:Key="B.GlassStrong" Color="{StaticResource C.GlassStrong}" />
+    <SolidColorBrush x:Key="B.Accent" Color="{StaticResource C.Accent}" />
+    <SolidColorBrush x:Key="B.AccentSoft" Color="#335E6AD2" />
+    <SolidColorBrush x:Key="B.Text" Color="{StaticResource C.Text}" />
+    <SolidColorBrush x:Key="B.Text2" Color="{StaticResource C.Text2}" />
+    <SolidColorBrush x:Key="B.Text3" Color="{StaticResource C.Text3}" />
+    <SolidColorBrush x:Key="B.Hairline" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="B.HairlineStrong" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="B.Hover" Color="#0FFFFFFF" />
+    <SolidColorBrush x:Key="B.Press" Color="#08FFFFFF" />
+    <SolidColorBrush x:Key="B.Selected" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="B.Danger" Color="#FFC4314B" />
+
+    <!-- Frosted glass: the blur + tint come from DWM acrylic behind the overlay; these only add Apple-style
+         sheen (light catching the top edge) and a hairline rim. No opaque paint. -->
+    <LinearGradientBrush x:Key="B.Rim" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#80FFFFFF" Offset="0" />
+        <GradientStop Color="#33FFFFFF" Offset="0.14" />
+        <GradientStop Color="#24FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="B.GlassFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#26FFFFFF" Offset="0" />
+        <GradientStop Color="#10FFFFFF" Offset="0.4" />
+        <GradientStop Color="#0AFFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <FontFamily x:Key="F.UI">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="F.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
+
+    <CornerRadius x:Key="R.Control">8</CornerRadius>
+    <CornerRadius x:Key="R.Card">12</CornerRadius>
+    <CornerRadius x:Key="R.Float">18</CornerRadius>
+    <CornerRadius x:Key="R.Pill">15</CornerRadius>
+
+    <DropShadowEffect x:Key="E.Float" BlurRadius="36" ShadowDepth="10" Direction="270" Opacity="0.55" Color="#000000" RenderingBias="Performance" />
+
+    <!-- ===== base styles ===== -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <!-- Bare, chrome-less button: visuals supplied by content; tactile motion attached in code. -->
+    <Style x:Key="S.Bare" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text2}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"
+                            BorderThickness="1" BorderBrush="Transparent">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource B.Hover}" />
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource B.Hairline}" />
+                            <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource B.Press}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="S.Pill" TargetType="Button" BasedOn="{StaticResource S.Bare}">
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="#0DFFFFFF" CornerRadius="13" Padding="{TemplateBinding Padding}"
+                            BorderThickness="1" BorderBrush="{StaticResource B.Hairline}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.FontFamily="{StaticResource F.UI}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#1AFFFFFF" />
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource B.HairlineStrong}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Plain text input used inside glass surfaces -->
+    <Style x:Key="S.Input" TargetType="TextBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="CaretBrush" Value="{StaticResource B.Text}" />
+        <Setter Property="SelectionBrush" Value="{StaticResource B.Accent}" />
+        <Setter Property="SelectionOpacity" Value="0.45" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Slim overlay scrollbar -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="6" />
+        <Setter Property="MinWidth" Value="6" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.Thumb>
+                            <Thumb>
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Border Background="#33FFFFFF" CornerRadius="3" Margin="1,2" />
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="S.ToolTip" TargetType="ToolTip">
+        <Setter Property="Background" Value="{StaticResource B.Surface3}" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="BorderBrush" Value="{StaticResource B.HairlineStrong}" />
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="HasDropShadow" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ToolTip" BasedOn="{StaticResource S.ToolTip}" />
+
+</ResourceDictionary>

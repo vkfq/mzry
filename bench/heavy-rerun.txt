@@ -1,0 +1,5 @@
+﻿Scenario 7 re-run (2026-12-06), same script as bench.ps1 scenario 7, isolated, twice:
+run 1: [loading] frames=293 avg_ms=9.3 p95_ms=16.0 max_ms=201.5 ui_lag_p95_ms=87.6 ui_lag_max_ms=181.3
+       tree: processes=18 private_mb=1007.7 working_set_mb=1626.2 cpu_one_core=16.69%
+run 2: [loading] frames=311 avg_ms=9.9 p95_ms=17.1 max_ms=238.0 ui_lag_p95_ms=23.7 ui_lag_max_ms=207.9
+       tree: processes=18 private_mb=970.3 working_set_mb=1617.7 cpu_one_core=9.37%

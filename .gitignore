@@ -1,0 +1,11 @@
+# build output
+bin/
+obj/
+dist/
+installer/*/out/
+installer/Setup/payload.zip
+*.user
+.vs/
+
+# local logs
+*.log

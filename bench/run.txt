@@ -1,0 +1,102 @@
+﻿1) cold start (first launch after publish/boot; OS file cache state noted in README)
+   1368 ms
+2) warm start x5
+   737, 735, 740, 718, 756 ms
+6) sustained idle CPU, empty window (search pop-up dismissed)
+3-5) idle with 1 tab(s)
+   {"processes":7,"private_mb":386.2,"working_set_mb":514.7,"mzry_exe_private_mb":100.8,"cpu_percent_of_machine":0.08,"cpu_percent_of_one_core":1.02}
+3-5) idle with 5 tab(s)
+   {"processes":11,"private_mb":577.5,"working_set_mb":886.6,"mzry_exe_private_mb":111.5,"cpu_percent_of_machine":0.09,"cpu_percent_of_one_core":1.09}
+3-5) idle with 10 tab(s)
+   {"processes":16,"private_mb":778.1,"working_set_mb":1265.3,"mzry_exe_private_mb":112.7,"cpu_percent_of_machine":0.2,"cpu_percent_of_one_core":2.34}
+7) active browsing memory, heavy sites (5 tabs) + UI latency while they load
+   {"processes":1,"private_mb":182.8,"working_set_mb":189.2,"mzry_exe_private_mb":182.8,"cpu_percent_of_machine":1.35,"cpu_percent_of_one_core":16.25}
+8) rapid Ctrl+W through 10 tabs (key auto-repeat at ~30/s)
+9) animation smoothness: search pop-up, panels, tab open/close
+10) multiple windows: 3 windows x 3 tabs
+{
+    "cold_start_ms":  1368,
+    "warm_start_ms":  {
+                          "runs":  [
+                                       737,
+                                       735,
+                                       740,
+                                       718,
+                                       756
+                                   ],
+                          "median":  737
+                      },
+    "idle_empty_30s":  {
+                           "processes":  1,
+                           "private_mb":  164.7,
+                           "working_set_mb":  165.1,
+                           "mzry_exe_private_mb":  164.7,
+                           "cpu_percent_of_machine":  0.01,
+                           "cpu_percent_of_one_core":  0.16
+                       },
+    "idle_1_tabs":  {
+                        "processes":  7,
+                        "private_mb":  386.2,
+                        "working_set_mb":  514.7,
+                        "mzry_exe_private_mb":  100.8,
+                        "cpu_percent_of_machine":  0.08,
+                        "cpu_percent_of_one_core":  1.02
+                    },
+    "idle_5_tabs":  {
+                        "processes":  11,
+                        "private_mb":  577.5,
+                        "working_set_mb":  886.6,
+                        "mzry_exe_private_mb":  111.5,
+                        "cpu_percent_of_machine":  0.09,
+                        "cpu_percent_of_one_core":  1.09
+                    },
+    "idle_10_tabs":  {
+                         "processes":  16,
+                         "private_mb":  778.1,
+                         "working_set_mb":  1265.3,
+                         "mzry_exe_private_mb":  112.7,
+                         "cpu_percent_of_machine":  0.2,
+                         "cpu_percent_of_one_core":  2.34
+                     },
+    "ui_while_loading_heavy":  "[loading] frames=357 avg_ms=7.9 p95_ms=12.0 max_ms=186.5 over_25ms=5 over_50ms=3 ui_lag_avg_ms=16.2 ui_lag_p95_ms=20.4 ui_lag_max_ms=181.1",
+    "heavy_5_tabs_loaded":  {
+                                "processes":  1,
+                                "private_mb":  182.8,
+                                "working_set_mb":  189.2,
+                                "mzry_exe_private_mb":  182.8,
+                                "cpu_percent_of_machine":  1.35,
+                                "cpu_percent_of_one_core":  16.25
+                            },
+    "ctrlw_ui":  "[ctrlw] frames=304 avg_ms=15.9 p95_ms=21.5 max_ms=78.9 over_25ms=13 over_50ms=5 ui_lag_avg_ms=15.6 ui_lag_p95_ms=39.5 ui_lag_max_ms=97.4",
+    "ctrlw_tabs_closed":  10,
+    "ctrlw_span_ms":  486,
+    "ctrlw_window_alive":  true,
+    "after_ctrlw_tree":  {
+                             "processes":  1,
+                             "private_mb":  175.9,
+                             "working_set_mb":  180.1,
+                             "mzry_exe_private_mb":  175.9,
+                             "cpu_percent_of_machine":  0.65,
+                             "cpu_percent_of_one_core":  7.81
+                         },
+    "animation_frames":  "[anim] frames=1605 avg_ms=13.5 p95_ms=16.4 max_ms=66.5 over_25ms=32 over_50ms=1 ui_lag_avg_ms=13.2 ui_lag_p95_ms=18.4 ui_lag_max_ms=100.4",
+    "multi_window_3x3":  {
+                             "processes":  19,
+                             "private_mb":  1062.4,
+                             "working_set_mb":  1909.9,
+                             "mzry_exe_private_mb":  123.8,
+                             "cpu_percent_of_machine":  0.45,
+                             "cpu_percent_of_one_core":  5.41
+                         },
+    "multi_window_count":  [
+                               1
+                           ],
+    "machine":  {
+                    "os":  "Microsoft Windows 10 Pro 10.0.19045.0",
+                    "cpu":  "AMD Ryzen 5 1600 Six-Core Processor            ",
+                    "logical_cores":  12,
+                    "ram_gb":  15.9,
+                    "webview2":  "158.0.4370.61",
+                    "date":  "2026-12-06T07:26:25"
+                }
+}

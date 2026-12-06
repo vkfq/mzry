@@ -10,6 +10,16 @@ Highlights: live frosted glass panels, spring-physics animations, a customizable
 
 The installer isn't code-signed, so Windows SmartScreen may warn on first run: choose *More info → Run anyway*.
 
+## Screenshots
+
+| Start page | Settings |
+|---|---|
+| ![Start page](docs/start-page.png) | ![Settings](docs/settings.png) |
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build and test.
+
 ## Build output
 
 - **App:** `dist\app\mzry.exe` (self-contained, so no .NET install is needed)
